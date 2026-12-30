@@ -5,6 +5,9 @@ paths:
 # CI and release workflows
 
 - `ci.yaml` (backend, every push), `frontend-ci.yaml` (on `frontend/**`), `sonar.yaml` (PRs and `main`).
+- `sonar.yaml` fails on a broken analysis and on a failed quality gate (`sonar.qualitygate.wait` in `build.gradle`,
+  decided in #33): no `continue-on-error`. HTTP 403 on `analysis/jres` points at `SONAR_TOKEN`; the user replaces it.
+  Fork PRs get no secrets, so their analysis fails.
 - `release.yaml` (manual): sed-bumps `version` in `build.gradle`, tags `vX.Y.Z`, pushes `magikabdul/reporter:X.Y.Z` + `latest`.
 - `frontend-release.yaml` (manual): bumps `package.json`, pins the tag in `k8s/frontend/deployment.yaml`, pushes
   `magikabdul/reporter-frontend`, tags `frontend-vX.Y.Z`.
