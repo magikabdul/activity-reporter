@@ -1,0 +1,20 @@
+---
+name: work-task
+description: Carry out one Reporter GitHub issue from reading it to an open pull request. Use when a session is started for an issue ("work-task 12", "zrób zadanie 12").
+argument-hint: <issue number>
+---
+# Work on an issue
+
+1. `gh issue view N --comments`. Read `.claude/agents/<role>.md` for its `agent:*` label and follow it.
+   For `agent:releaser` continue with the `release-reporter` skill instead of the steps below.
+2. If "Blocked by" is still open, stop and tell the user.
+3. Raise the "Ask the user" items and anything unclear **before** coding. Write decisions as an issue comment.
+4. Work on a branch `feature/N-short-name` or `fix/N-short-name` from an up-to-date `main`; in a worktree, rename its branch.
+5. Implement only what the issue covers. Something else worth doing → tell the user, do not do it.
+6. Run the role's "Done means" checks.
+7. Run the `reviewer` agent on the branch, giving it the issue number and not your own opinion. Fix the real problems.
+8. If you learned something the next session needs, add it to the matching file in `.claude/rules/`.
+9. Ask the user for the commit and push. After the yes: commit, push, open a PR with `Closes #N`, what changed and how it
+   was checked.
+
+Stop there. The user merges; release and deployment are separate issues.
