@@ -131,7 +131,7 @@ answers `404` **with** a body; validation problems answer `400`.
 
 The API listens on `:7500`, the actuator (health probes, Prometheus metrics) on its own port `:7501`.
 
-**Frontend** — Node 24:
+**Frontend** — Node 26:
 
 ```bash
 cd frontend

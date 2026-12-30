@@ -4,7 +4,7 @@ Dark-mode SPA for the Reporter backend (see `../CLAUDE.md` and `../docs/backend-
 Single user, LAN only, **no authentication**. UI language: English (task content is Polish).
 
 Stack: React 19, Vite, TypeScript (strict), Tailwind CSS v4, React Router, TanStack Query,
-react-hook-form + zod, sonner, lucide-react, write-excel-file. Node 24, npm.
+react-hook-form + zod, sonner, lucide-react, write-excel-file. Node 26, npm.
 
 ## Commands
 
