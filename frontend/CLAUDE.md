@@ -31,10 +31,10 @@ src/components/ui/  the UI kit — Button/ButtonLink, Field (TextField/TextAreaF
 src/components/     layout/ (AppShell, Sidebar, PageHeader), MonthPicker, ReportToolbar
 src/features/tasks/ shared register -> review -> complete flow (useTaskFlow, Steps, TaskReview, TaskSaved, TaskAlerts),
                     shared form fields (fields.tsx), the month's task list (MonthlyTasksView, useMonthlyTasks,
-                    EditFormActions) and cache sync after a change (useTaskChangeSync)
+                    EditFormActions), cache sync after a change (useTaskChangeSync) and DictationTextArea
 src/features/{lufthansa,trecom,home}/   pages (NewTask, Tasks, Report), zod schemas, trecom/TaskFields.tsx, trecom/summaries.ts
 src/lib/            notify (toasts), export (csv/xlsx), clipboard, period, date, storage, suggestions, pendingTask,
-                    reportCache, useShortcut, validation
+                    reportCache, useShortcut, useDictation, validation
 nginx/ Dockerfile        (Kubernetes manifests: ../k8s/frontend/)
 ```
 
