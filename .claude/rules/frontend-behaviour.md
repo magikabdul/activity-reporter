@@ -21,6 +21,9 @@ paths:
 - **After any task change** call the function from `useTaskChangeSync(company)` with every date involved: it invalidates
   `['<company>-tasks', 'YYYY-MM']` (Tasks page + Home stats share this key), the Trecom report, and flags the cached
   Lufthansa report as stale (`lib/reportCache.ts`) so the report page shows "Tasks changed…" with Regenerate.
+- **Dictation** (`lib/useDictation.ts`, `tasks/DictationTextArea.tsx`): Chrome `SpeechRecognition` in `pl-PL`; the
+  recording goes to Google. "New task" only, not the edit dialog. Text is appended live, the field is read-only and submit
+  is blocked meanwhile, over-long text is kept for the user to shorten, one field records at a time.
 - **Task date**: `createdAt` field (default today, not in the future) on create and edit; the backend resolves "today" in
   Europe/Warsaw.
 - **Shortcuts**: `useSubmitShortcut` binds Ctrl/⌘+Enter to the primary action of the current step (register, confirm,

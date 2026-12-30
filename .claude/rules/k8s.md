@@ -16,3 +16,5 @@ paths:
   (`kubectl apply -f k8s/backend/`), **never `-R` on `k8s/`**: a stale local Secret would overwrite the live one.
 - Before `kubectl apply` read the whole `kubectl diff`: live objects have carried hand-made fixes missing from the repo
   (that is how `reporter-ingress` once lost its `ingressClassName`).
+- The user expects Claude to run the cluster commands itself, not to hand them over. If one is denied, say once what was
+  denied and why, and ask; never work around a denial.

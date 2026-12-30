@@ -8,6 +8,9 @@ This session manages; it does not implement. It is the coordinator: task session
 and only this session turns them into suggestions or issues. A task session never suggests further tasks, starts them in
 itself, or creates or proposes sessions.
 
+The user follows the work here. Put the reporting rules of `work-task` in every brief. On each report, check the facts,
+tell the user the status and ask what is needed; pass the answer back with `SendMessage`, in the user's words.
+
 Task sessions work in the main checkout. While one works, nobody else (this session included) edits files or switches
 branches in that folder.
 
