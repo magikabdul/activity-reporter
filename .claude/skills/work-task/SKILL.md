@@ -11,6 +11,8 @@ argument-hint: <issue number>
 3. Raise the "Ask the user" items and anything unclear **before** coding. Write decisions as an issue comment.
 4. Work on a branch `feature/N-short-name` or `fix/N-short-name` from an up-to-date `main`; in a worktree, rename its branch.
 5. Implement only what the issue covers. Something else worth doing → tell the user, do not do it.
+   A backend change that will be released also pins its image in `k8s/backend/deployment.yaml`, in the same PR: agree
+   patch / minor / major with the user first. Never a separate PR just for the pin.
 6. Run the role's "Done means" checks.
 7. Run the `reviewer` agent on the branch, giving it the issue number and not your own opinion. Fix the real problems.
 8. If you learned something the next session needs, add it to the matching file in `.claude/rules/`.
