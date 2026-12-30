@@ -19,7 +19,7 @@ describe('Toast', () => {
 
     expect(screen.getByRole('status')).toHaveTextContent('Task updated')
     expect(screen.getByText('ORLEN · 4 h')).toBeInTheDocument()
-    expect(container.querySelector('.toast-timer')).toHaveStyle({ animationDuration: '4000ms' })
+    expect(container.querySelector('.toast-timer')).toHaveStyle({ animationDuration: '4s' })
   })
 
   it('announces an error assertively and has no timer, so it stays until dismissed', async () => {
