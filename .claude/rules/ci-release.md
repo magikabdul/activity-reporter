@@ -15,3 +15,5 @@ paths:
 - A release that fails on the push step is half-published. Backend: image and tag are already out, so finish with a
   version-bump PR and `gh release create vX.Y.Z --generate-notes --verify-tag`. Frontend: it pushes `main` *before*
   tagging, so it leaves an image without version bump, pinned manifest or tag.
+- `ci.yaml` caches Gradle through `setup-gradle` only, with `cache-provider: basic`: the v6 default provider is
+  proprietary (decided in #31). No `cache: gradle` on `setup-java` there, or Gradle User Home is cached twice.
