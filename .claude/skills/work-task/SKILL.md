@@ -10,6 +10,13 @@ branches in that folder.
 
 A session started by the coordinator (the session that runs `start-task`) sends findings outside the issue to the
 coordinator only, with `SendMessage`. It does not suggest further tasks, start them in itself, or create or propose sessions.
+It also messages the coordinator when it needs the user (quote the questions with their options), when the PR is open and
+green, when the user has something to try, when the PR is merged and the checkout is back on `main`, and when it is
+blocked. Never tell the user that the coordinator will ask something before that message is sent.
+
+If something planned cannot go into the PR (a blocked action, a failed step), make it the question right away, before the
+commit. For a blocked action, show exactly what was blocked and ask the user to approve or reject it. Until the user
+answers, repeat it with every further question, and do not move on to testing or merging.
 
 1. `gh issue view N`, then `gh issue view N --comments` (which leaves out the body).
    Read `.claude/agents/<role>.md` for its `agent:*` label and follow it.

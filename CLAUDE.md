@@ -31,7 +31,12 @@ Tasks are GitHub Issues. One issue = one session = one branch = one PR; the user
 Roles live in `.claude/agents/`; details for each area in `.claude/rules/` load by themselves when matching files are touched.
 
 **Keep instruction files small**: one topic per file, about 60 lines at most. Put new knowledge in the matching rule (or a
-new one with `paths`), not here. State each fact once.
+new one with `paths`), not here. State each fact once. Rules and knowledge worth keeping belong in the repository: Claude's
+local memory stays on one machine.
+
+When code changes, bring the dependencies up to date too (backend with Spring Boot and the Gradle wrapper, frontend
+including majors), and name what was held back and why. Spring AI silently ignores misplaced properties: check them after
+a bump.
 
 ## Commands
 
