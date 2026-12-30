@@ -34,6 +34,13 @@ class LufthansaPromptTest {
     }
 
     @Test
+    void should_send_new_functionality_to_software_development() {
+        assertThat(LufthansaPrompt.buildPrompt("Opis zadania", outputConverter).getContents().replaceAll("\\s+", " "))
+            .contains("Tworzenie nowych funkcjonalności")
+            .contains("to SOFTWARE_DEVELOPMENT. Kategorię CODE_ANALYSIS_AND_REFINEMENT wybierz, gdy");
+    }
+
+    @Test
     void should_ask_for_a_polish_reasoning_that_says_what_to_add() {
         String contents = LufthansaPrompt.buildPrompt("Opis zadania", outputConverter).getContents();
 

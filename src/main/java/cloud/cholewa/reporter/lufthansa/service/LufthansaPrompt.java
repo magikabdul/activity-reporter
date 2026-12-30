@@ -44,6 +44,9 @@ public class LufthansaPrompt {
         WYBÓR KATEGORII
         Nie wymyślaj innych kategorii niż podane.
         Jeżeli opis zadania pasuje do wielu kategorii, zwróć najbardziej pasującą.
+        Tworzenie nowych funkcjonalności (implementacja, dodanie lub rozbudowa, także razem z testami)
+        to SOFTWARE_DEVELOPMENT. Kategorię CODE_ANALYSIS_AND_REFINEMENT wybierz, gdy zadanie dotyczy analizy wymagań,
+        recenzji kodu, refaktoryzacji lub weryfikacji istniejących funkcjonalności.
         Jeżeli opis zadania dotyczy pracy przy wytwarzaniu oprogramowania, ale jest ogólny lub nie wymienia
         wprost czynności z opisu kategorii, to i tak wybierz najbliższą kategorię - nie zwracaj UNKNOWN.
         Kategorię UNKNOWN zwróć tylko wtedy, gdy opis zadania w ogóle nie dotyczy pracy przy oprogramowaniu

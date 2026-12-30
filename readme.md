@@ -12,7 +12,7 @@
 
 ![GitHub top language](https://img.shields.io/github/languages/top/magikabdul/activity-reporter?style=plastic)
 ![Java](https://img.shields.io/badge/java-21-yellow?style=plastic)
-![SpringBoot](https://img.shields.io/badge/SpringBoot-4.1.1-blue?style=plastic)
+![SpringBoot](https://img.shields.io/badge/SpringBoot-4.2.1-blue?style=plastic)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=magikabdul_activity-reporter&metric=coverage)](https://sonarcloud.io/summary/new_code?id=magikabdul_activity-reporter)
 [![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=magikabdul_activity-reporter&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=magikabdul_activity-reporter)
 
@@ -30,7 +30,7 @@
 Reporter is a personal work log for a contractor who works for two clients, **Lufthansa** and **Trecom**, and has to
 hand in a monthly description of the work done to each of them.
 
-You type what you did in plain (Polish) language. OpenAI (`gpt-4o`) cleans the text up and — depending on the client —
+You type what you did in plain (Polish) language. OpenAI (`gpt-6-luna`) cleans the text up and — depending on the client —
 either assigns one of the contractual work categories or validates the customer-facing details. You check the result,
 confirm it, and only then is it stored. At the end of the month the application produces the report each client expects.
 
@@ -91,7 +91,7 @@ authentication: the application is meant for a single user inside a private netw
 
 | Part | Stack |
 |---|---|
-| Backend (repo root) | Java 21, Spring Boot 4.1 (WebFlux), Spring Data R2DBC + PostgreSQL, Flyway, Spring AI (OpenAI), MapStruct, Lombok, Gradle |
+| Backend (repo root) | Java 21, Spring Boot 4.2 (WebFlux), Spring Data R2DBC + PostgreSQL, Flyway, Spring AI (OpenAI), MapStruct, Lombok, Gradle |
 | Frontend (`frontend/`) | React 19, TypeScript, Vite, Tailwind CSS v4, TanStack Query, react-hook-form + zod, Vitest |
 | Runtime | Kubernetes, ingress-nginx, cert-manager (Let's Encrypt), images on Docker Hub |
 
@@ -126,7 +126,7 @@ answers `404` **with** a body; validation problems answer `400`.
 | `database-host`, `database-port`, `database-name`, `database-user`, `database-password` | PostgreSQL (R2DBC, TLS required) |
 | `flyway-url` | JDBC URL of the same database, used by Flyway for migrations |
 | `OPENAI_API_KEY` | OpenAI API key |
-| `OPENAI_MODEL` *(optional)* | chat model, default `gpt-4o` |
+| `OPENAI_MODEL` *(optional)* | chat model, default `gpt-6-luna`; it has to accept the reasoning effort `low` |
 | `reporter.time-zone` *(optional)* | time zone of task dates, default `Europe/Warsaw` |
 
 The API listens on `:7500`, the actuator (health probes, Prometheus metrics) on its own port `:7501`.
