@@ -17,6 +17,7 @@ import { useTaskFlow } from '@/features/tasks/useTaskFlow'
 import { formatIsoDate, todayIso } from '@/lib/date'
 import { notify } from '@/lib/notify'
 import { loadSuggestions, rememberTask, type TrecomSuggestions } from '@/lib/suggestions'
+import { useIsDictating } from '@/lib/useDictation'
 import { useSubmitShortcut } from '@/lib/useShortcut'
 import { DESCRIPTION_MAX } from '@/lib/validation'
 import { COMPANIES } from '@/theme/companies'
@@ -163,7 +164,9 @@ function TaskForm({ defaultValues, suggestions, isRegistering, error, onSubmit }
     defaultValues,
   })
   const submit = form.handleSubmit(onSubmit)
-  useSubmitShortcut(() => void submit(), !isRegistering)
+  // submitting mid-recording would send an unfinished text
+  const dictating = useIsDictating()
+  useSubmitShortcut(() => void submit(), !isRegistering && !dictating)
 
   return (
     <Card>
@@ -174,6 +177,7 @@ function TaskForm({ defaultValues, suggestions, isRegistering, error, onSubmit }
           descriptionMax={DESCRIPTION_MAX}
           disabled={isRegistering}
           autoFocus
+          dictation
         />
 
         <RegisterErrorAlert error={error} />
@@ -183,6 +187,7 @@ function TaskForm({ defaultValues, suggestions, isRegistering, error, onSubmit }
             type="submit"
             variant="primary"
             loading={isRegistering}
+            disabled={dictating}
             icon={<Sparkles className="size-4" aria-hidden />}
           >
             {isRegistering ? 'Asking AI…' : 'Register task'}

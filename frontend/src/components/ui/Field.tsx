@@ -22,11 +22,22 @@ interface FieldShellProps {
   error?: string
   hint?: ReactNode
   optional?: boolean
+  /** a control that acts on the field, shown beside its label */
+  action?: ReactNode
   className?: string
   children: ReactNode
 }
 
-function FieldShell({ id, label, error, hint, optional, className, children }: FieldShellProps) {
+function FieldShell({
+  id,
+  label,
+  error,
+  hint,
+  optional,
+  action,
+  className,
+  children,
+}: FieldShellProps) {
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
       <div className="flex items-baseline justify-between gap-2">
@@ -34,7 +45,12 @@ function FieldShell({ id, label, error, hint, optional, className, children }: F
           {label}
           {optional && <span className="ml-1.5 text-xs font-normal text-muted">optional</span>}
         </label>
-        {hint && <span className="text-xs text-muted tabular-nums">{hint}</span>}
+        {(hint || action) && (
+          <span className="flex items-center gap-3">
+            {hint && <span className="text-xs text-muted tabular-nums">{hint}</span>}
+            {action}
+          </span>
+        )}
       </div>
       {children}
       {error && (
@@ -108,6 +124,7 @@ export function TextField({
 type TextAreaFieldProps = CommonProps &
   TextareaHTMLAttributes<HTMLTextAreaElement> & {
     ref?: Ref<HTMLTextAreaElement>
+    action?: ReactNode
   }
 
 export function TextAreaField({
@@ -115,6 +132,7 @@ export function TextAreaField({
   error,
   hint,
   optional,
+  action,
   wrapperClassName,
   className,
   ref,
@@ -129,6 +147,7 @@ export function TextAreaField({
       error={error}
       hint={hint}
       optional={optional}
+      action={action}
       className={wrapperClassName}
     >
       <textarea

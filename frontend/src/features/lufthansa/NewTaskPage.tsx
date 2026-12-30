@@ -26,6 +26,7 @@ import { useTaskFlow } from '@/features/tasks/useTaskFlow'
 import { formatIsoDate, todayIso } from '@/lib/date'
 import { notify } from '@/lib/notify'
 import type { PendingTask } from '@/lib/pendingTask'
+import { useIsDictating } from '@/lib/useDictation'
 import { useSubmitShortcut } from '@/lib/useShortcut'
 import { DESCRIPTION_MAX } from '@/lib/validation'
 import { COMPANIES } from '@/theme/companies'
@@ -185,14 +186,17 @@ function TaskForm({ defaultValues, isRegistering, error, onSubmit }: TaskFormPro
     register,
     handleSubmit,
     control,
-    formState: { errors },
+    setValue,
+    formState: { errors, isSubmitted },
   } = useForm<LufthansaTaskForm>({
     resolver: zodResolver(lufthansaTaskSchema),
     defaultValues,
   })
   const [description, createdAt] = useWatch({ control, name: ['description', 'createdAt'] })
   const submit = handleSubmit(onSubmit)
-  useSubmitShortcut(() => void submit(), !isRegistering)
+  // submitting mid-recording would send an unfinished text
+  const dictating = useIsDictating()
+  useSubmitShortcut(() => void submit(), !isRegistering && !dictating)
 
   return (
     <Card>
@@ -205,6 +209,9 @@ function TaskForm({ defaultValues, isRegistering, error, onSubmit }: TaskFormPro
           error={errors.description?.message}
           disabled={isRegistering}
           autoFocus
+          onDictate={(text) =>
+            setValue('description', text, { shouldDirty: true, shouldValidate: isSubmitted })
+          }
         />
         <div className="sm:max-w-48">
           <TaskDateField
@@ -220,6 +227,7 @@ function TaskForm({ defaultValues, isRegistering, error, onSubmit }: TaskFormPro
             type="submit"
             variant="primary"
             loading={isRegistering}
+            disabled={dictating}
             icon={<Sparkles className="size-4" aria-hidden />}
           >
             {isRegistering ? 'Asking AI…' : 'Register task'}
