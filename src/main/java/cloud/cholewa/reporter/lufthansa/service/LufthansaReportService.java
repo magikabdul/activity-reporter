@@ -6,6 +6,7 @@ import cloud.cholewa.reporter.lufthansa.model.TaskCategory;
 import cloud.cholewa.reporter.lufthansa.model.TaskEntity;
 import cloud.cholewa.reporter.lufthansa.repository.LufthansaRepository;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.stereotype.Service;
@@ -87,9 +88,15 @@ public class LufthansaReportService {
     }
 
     private Mono<String> synthesizeReport(final String descriptions) {
-        return Mono.fromCallable(() ->
-                chatClient.prompt(getPromptTemplate().create(Map.of("descriptions", descriptions)))
-                    .call().content())
+        return Mono.fromCallable(() -> {
+                String summary = chatClient.prompt(getPromptTemplate().create(Map.of("descriptions", descriptions)))
+                    .call().content();
+                // a reasoning model can use up max-completion-tokens before it writes anything
+                if (StringUtils.isBlank(summary)) {
+                    throw new IllegalStateException("AI answer is empty");
+                }
+                return summary;
+            })
             .subscribeOn(Schedulers.boundedElastic())
             .doOnError(error ->
                 log.error("Error during API call to OpenAI: {}", error.getMessage()));

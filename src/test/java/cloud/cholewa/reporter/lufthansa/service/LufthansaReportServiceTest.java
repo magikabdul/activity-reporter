@@ -120,6 +120,24 @@ class LufthansaReportServiceTest {
     }
 
     @Test
+    void shouldFailTheWholeReport_whenAiAnswerIsEmpty() {
+        when(lufthansaRepository.findAllByByDateAndCategory(any(), any()))
+            .thenReturn(Flux.empty());
+
+        when(lufthansaRepository.findAllByByDateAndCategory(any(), eq(DOCUMENTATION)))
+            .thenReturn(Flux.just(TaskEntity.builder().description("Documentation task").build()));
+
+        when(chatClient.prompt(any(Prompt.class)).call().content()).thenReturn("");
+
+        sut.getMonthlyReport(2000, 11)
+            .as(StepVerifier::create)
+            .verifyErrorSatisfies(throwable -> {
+                assertThat(throwable).isInstanceOf(AiUnavailableException.class);
+                assertThat(throwable).hasRootCauseMessage("AI answer is empty");
+            });
+    }
+
+    @Test
     void shouldNotDisguiseDatabaseFailureAsAiFailure() {
         when(lufthansaRepository.findAllByByDateAndCategory(any(), any()))
             .thenReturn(Flux.error(new IllegalStateException("connection lost")));
